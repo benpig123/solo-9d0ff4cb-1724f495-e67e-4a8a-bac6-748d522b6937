@@ -1,0 +1,11 @@
+.git
+.gitignore
+.dockerignore
+.venv/
+.tools/
+.uv-cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.log
+CUTOVER_REPORT.md

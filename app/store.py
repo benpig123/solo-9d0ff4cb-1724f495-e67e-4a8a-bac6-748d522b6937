@@ -41,6 +41,7 @@ class Store:
                 "version": 1,
                 "created_at": _now(),
                 "registrations": {},
+                "drills": {},
             }
             self._topologies[rec["id"]] = rec
             return rec
@@ -83,3 +84,15 @@ class Store:
     def append_history(self, reg: dict, entry: dict) -> None:
         with self._lock:
             reg["history"].append(entry)
+
+    # -- cutover drills ---------------------------------------------------
+    def create_drill(self, topo: dict, drill: dict) -> dict:
+        with self._lock:
+            topo["drills"][drill["id"]] = drill
+            return drill
+
+    def get_drill(self, topo: dict, drill_id: str) -> Optional[dict]:
+        return topo["drills"].get(drill_id)
+
+    def list_drills(self, topo: dict) -> list[dict]:
+        return list(topo["drills"].values())
